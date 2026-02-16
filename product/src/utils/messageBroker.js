@@ -1,4 +1,5 @@
 const amqp = require("amqplib");
+const logger = require('../logger')
 
 class MessageBroker {
   constructor() {
@@ -10,14 +11,14 @@ class MessageBroker {
 
     setTimeout(async () => {
       try {
-        const connection = await amqp.connect("amqp://rabbitmq:5672");
+        const connection = await amqp.connect("amqp://127.0.0.1:5672");
         this.channel = await connection.createChannel();
         await this.channel.assertQueue("products");
         console.log("RabbitMQ connected");
       } catch (err) {
         console.error("Failed to connect to RabbitMQ:", err.message);
       }
-    }, 20000); // delay 10 seconds to wait for RabbitMQ to start
+    }, 10000); // delay 10 seconds to wait for RabbitMQ to start
   }
 
   async publishMessage(queue, message) {
@@ -31,6 +32,7 @@ class MessageBroker {
         queue,
         Buffer.from(JSON.stringify(message))
       );
+      logger.info("Message sent from rabbitmq")
     } catch (err) {
       console.log(err);
     }
@@ -49,6 +51,7 @@ class MessageBroker {
         callback(parsedContent);
         this.channel.ack(message);
       });
+      logger.info("Message consumed in rabbitmq")
     } catch (err) {
       console.log(err);
     }

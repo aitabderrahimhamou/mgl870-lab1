@@ -1,0 +1,16 @@
+Elasticsearch security features have been automatically configured!
+✅ Authentication is enabled and cluster connections are encrypted.
+
+ℹ️  Password for the elastic user (reset with `bin/elasticsearch-reset-password -u elastic`):
+  ZnlJZCLMLK4NQxOFIY0j
+
+ℹ️  HTTP CA certificate SHA-256 fingerprint:
+  a0f16e86f8b116ab399623829a1927d770ac82f63bdf90d355309ffbeea6680d
+
+ℹ️  Configure Kibana to use this cluster:
+• Run Kibana and click the configuration link in the terminal when Kibana starts.
+• Copy the following enrollment token and paste it into Kibana in your browser (valid for the next 30 minutes):
+  eyJ2ZXIiOiI4LjE0LjAiLCJhZHIiOlsiMTkyLjE2OC4wLjEwMzo5MjAwIl0sImZnciI6ImEwZjE2ZTg2ZjhiMTE2YWIzOTk2MjM4MjlhMTkyN2Q3NzBhYzgyZjYzYmRmOTBkMzU1MzA5ZmZiZWVhNjY4MGQiLCJrZXkiOiJ4ZkJEWjVJQkk4WTREQjZzR1plcjpHcnlOakYxblQzLU1PQzc3dUxVbFlnIn0=
+
+
+  docker run --rm --name jaeger -e COLLECTOR_OTLP_ENABLED=true -p 5778:5778 -p 16686:16686 -p 4317:4317 -p 4318:4318 jaegertracing/all-in-one:1.54

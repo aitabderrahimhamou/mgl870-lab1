@@ -1,4 +1,5 @@
 const AuthService = require("../services/authService");
+const logger = require('../logger')
 
 /**
  * Class to encapsulate the logic for the auth routes
@@ -29,6 +30,7 @@ class AuthController {
   
       if (existingUser) {
         console.log("Username already taken")
+        logger.error("Username already taken")
         throw new Error("Username already taken");
       }
   
@@ -36,6 +38,7 @@ class AuthController {
       res.json(result);
     } catch (err) {
       res.status(400).json({ message: err.message });
+      logger.error(err.message)
     }
   }
 
@@ -47,6 +50,7 @@ class AuthController {
       res.json(user);
     } catch (err) {
       res.status(400).json({ message: err.message });
+      logger.info(err.message)
     }
   }
 }
